@@ -1,0 +1,245 @@
+*{box-sizing:border-box}
+body{margin:0;text-align:center;color:#F5D77A;background:#650D19;font:18px/1.6 Georgia,serif}
+.night{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#A6192E,#8B0000 57%,#650D19);color:#F5D77A}
+header{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:65px 12px}
+header:before{content:'';position:absolute;inset:15px;border:1px solid #e9bf7655;outline:1px solid #e9bf7626;outline-offset:5px;border-radius:22px;pointer-events:none}
+.sky,.sky i{position:absolute;inset:0;pointer-events:none;color:#ffda94}
+.sky i{inset:auto;animation:blink 3s infinite alternate;text-shadow:0 0 9px gold}
+.sky .light{background:#ffcb79;border-radius:50%;filter:blur(4px);box-shadow:0 0 28px 9px #ffac4077}
+.sky .snow{animation:fall 14s linear infinite;color:#F5D77A}
+@keyframes fall{from{transform:translateY(-6vh)}to{transform:translateY(102vh)}}
+@keyframes blink{from{opacity:.15}to{opacity:.9}}
+.ornament,em,strong{color:#F5D77A}
+.ornament{font-size:24px}
+.ornament:before,.ornament:after{content:'';display:inline-block;width:65px;height:1px;background:linear-gradient(90deg,transparent,#dfad67);vertical-align:middle;margin:0 14px}
+.ornament:after{rotate:180deg}
+h1,h2{font:normal clamp(36px,min(7vw,8.6vh),88px)/1.06 'Baskerville','Times New Roman',serif;letter-spacing:-.035em;margin:12px auto}
+h2{font-size:clamp(36px,5vw,60px)}
+p{max-width:580px;margin:1em auto}
+header p{margin:6px 0;font-size:clamp(16px,2vw,22px)}
+@keyframes float{to{translate:0 -10px}}
+button,small{font:600 12px Arial;letter-spacing:2px;text-transform:uppercase}
+button{cursor:pointer;border:1px solid #ffe5aa;border-radius:50px;background:linear-gradient(120deg,#F5D77A,#D4AF37);color:#591025;padding:19px 28px;box-shadow:0 8px 28px #30041238;transition:.3s}
+button:hover{scale:1.04}
+#player button,dialog button{z-index:5;width:44px;height:44px;padding:0;background:#530b22;color:#F5D77A;font-size:21px}
+a{color:inherit}
+section{padding:90px 5%;overflow:hidden}
+#rail{overflow:hidden;margin:40px -6%}
+.photo{width:248px;height:310px;object-fit:cover;display:grid;place-content:center;background:linear-gradient(145deg,#A6192E,#650D19);border-radius:12px}
+dialog{border:none;border-radius:15px;color:inherit}
+dialog::backdrop{background:#200313dc}
+dialog .photo{width:min(76vw,700px);height:72vh;object-fit:contain}
+.eyes{transform-origin:100px 76px;animation:wink 4s infinite}
+@keyframes wink{48%,52%{scale:1}50%{scale:1 .05}}
+.tail{transform-origin:56px 157px;animation:wag .36s infinite alternate}
+@keyframes wag{to{rotate:24deg}}
+#message{white-space:pre-line;text-align:left;font:clamp(19px,3vw,25px)/1.55 'Snell Roundhand','Segoe Print',cursive}
+strong{font-size:24px}
+hr{width:30%;border:0;border-top:1px solid #ca995d;margin:25px auto}
+@media(max-width:750px){#player{top:19px;right:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#rail{overflow:auto}#pause{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Christmas carolers */
+header h1{max-width:17em;width:88%;font-size:clamp(30px,min(6vw,7svh),68px);text-wrap:balance;margin:0}
+header .delivery-line{width:85%;font-style:italic;text-wrap:balance}
+#unwrap{max-width:85%;line-height:1.45}
+.scene{position:relative;display:flex;justify-content:center;width:min(90vw,72svh,630px);padding-top:clamp(18px,4svh,42px);margin-top:10px}
+.pup{width:34%;filter:drop-shadow(0 6px 4px #30031438)}
+.luna{scale:-1 1}
+.scene .pup{width:45%;overflow:visible;transform-origin:50% 92%;animation:carol 2.6s ease-in-out infinite}
+.scene .voice{transform-origin:105px 103px;animation:sing 1.6s ease-in-out infinite}
+.scene .luna,.scene .luna .voice,.scene .luna .eyes{animation-delay:-.32s}
+@keyframes carol{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2%)}}
+@keyframes sing{0%,38%,74%,100%{scale:1 .24}18%,57%{scale:.8 1}88%{scale:1 .72}}
+.scene i{position:absolute;left:3%;top:39%;font:clamp(20px,4vw,36px) Georgia;opacity:0;animation:melody 3.6s ease-out infinite}
+.scene i:nth-of-type(2){left:48%;top:30%;animation-delay:-1.2s}
+.scene i:nth-of-type(3){left:93%;animation-delay:-2.4s}
+@keyframes melody{20%,55%{opacity:.85}100%{translate:8px -2.5em;rotate:18deg;opacity:0}}
+.head{transform-origin:100px 120px;animation:tilt 6s infinite}
+.luna .head{animation-delay:-2s}
+@keyframes tilt{30%,65%{rotate:0deg}45%{rotate:7deg}}
+.open{position:fixed;inset:0;z-index:4;pointer-events:none;animation:unveil 1.2s ease-in-out forwards}
+@keyframes unveil{from{opacity:1}to{opacity:0;scale:1.045}}
+@keyframes emerge{from{opacity:.25;translate:0 14px}to{opacity:1;translate:0 0}}
+header .hint{font-style:italic;color:#ffdcab;margin:0 auto 18px}
+@media(max-width:620px){
+ header{padding:56px 10px 38px}
+ .ornament{font-size:18px}
+}
+.unavailable{font:16px Georgia;padding:20px}
+dialog button:not(:first-child){position:static;margin:10px 18px 0}
+dialog output{font-size:16px}
+dialog{max-width:96vw}
+@media(min-width:621px){header{padding:36px 12px}}
+@media(max-width:380px){header p{font-size:14px}#unwrap{letter-spacing:1px;padding-inline:18px}}
+
+[hidden]{display:none!important}
+#player{position:fixed;top:18px;right:18px;z-index:8}
+#player button{background:#650D19;border-color:#D4AF37}
+header{gap:clamp(10px,2svh,24px)}
+header .ornament{color:#F5D77A}
+#message{font-family:"Snell Roundhand","Segoe Print",Georgia,serif}
+dialog{background:#650D19;border:1px solid #D4AF37}
+dialog button:first-child{position:absolute;top:8px;right:8px}
+#photos #rail{--height:100svh;margin:0;max-width:none;mask-image:none}
+#track{position:relative;height:var(--height)}
+#track button{position:absolute;top:0;left:calc((var(--lane) + .07)*100% / var(--lanes));width:calc(86% / var(--lanes));padding:7px 7px 21px;background:linear-gradient(150deg,#F5D77A,#C5A028);border:1px solid #F5D77A;border-radius:14px;box-shadow:0 16px 25px #38000066;animation:drift linear infinite;scale:var(--depth)}
+#track .photo{width:100%;height:auto;max-height:calc(var(--height)*.35);border-radius:8px}
+#track .photo-crop{overflow:hidden;border-radius:8px;animation-play-state:inherit}
+#track .photo-motion{
+  animation:photo-sway 36s ease-in-out infinite, photo-zoom 36s ease-in-out infinite;
+  animation-play-state:inherit;
+}
+@keyframes photo-sway{
+  0%,8.3333%,16.6667%,100%{transform:perspective(950px) rotateY(0deg)}
+  5.5%{transform:perspective(950px) rotateY(-6deg)}
+  12%{transform:perspective(950px) rotateY(5deg)}
+}
+@keyframes photo-zoom{
+  0%,16.6667%,100%{scale:1}
+  8.3333%{scale:1.07}
+}
+@keyframes drift{
+  from{transform:translate(0,-105%) rotate(var(--tilt))}
+  38%{transform:translate(5%,calc(var(--height)*.38 - 65%)) rotate(-3deg)}
+  50%{transform:translate(-2%,calc(var(--height)*.5 - 50%)) rotate(1deg)}
+  54%{transform:translate(-4%,calc(var(--height)*.5 - 55%)) rotate(2deg)}
+  to{transform:translate(3%,var(--height)) rotate(calc(-1 * var(--tilt)))}
+}
+#track.paused button{animation-play-state:paused}
+#track.static{display:grid;grid-template-columns:repeat(var(--lanes),1fr);height:auto;gap:10px;align-items:center;padding:15px}
+#track.static button{position:static;width:100%;animation:none}
+#rail:has(.static){mask-image:none}
+#track button:focus-visible{outline:3px solid #F5D77A;outline-offset:4px}
+#track button:hover{z-index:1}
+.smile{display:none}
+
+#photos{position:relative;isolation:isolate}
+.gold-dust{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.gold-dust i{
+  --step:287px;
+  position:absolute;
+  inset:calc(-1 * var(--step)) -24px 0;
+  background:
+    radial-gradient(circle at 12% 19%,#F5D77A 1px,#D4AF3744 2px,transparent 5px),
+    radial-gradient(circle at 67% 38%,#F5D77A 1.6px,#D4AF3755 2px,transparent 6px),
+    radial-gradient(circle at 39% 86%,#F5D77A .8px,transparent 2px);
+  background-size:313px var(--step);
+  opacity:.55;
+  animation:gold-fall 14s linear infinite;
+}
+.gold-dust i:nth-child(2){
+  --step:349px;
+  background-size:249px var(--step);
+  opacity:.34;
+  animation-duration:21s;
+  animation-delay:-9s;
+}
+.gold-dust i:nth-child(3){
+  --step:237px;
+  background-size:401px var(--step);
+  opacity:.72;
+  animation-duration:10s;
+  animation-delay:-4s;
+}
+@keyframes gold-fall{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(11px,calc(var(--step)*.25))}
+  75%{transform:translate(-9px,calc(var(--step)*.75))}
+  100%{transform:translate(0,var(--step))}
+}
+
+/* Use the moving card's own clock so a paw tap and its tilt stay together. */
+#track button.playful{animation-name:drift,nudge;overflow:visible}
+.peek{
+  position:absolute;bottom:calc(100% - 7px);left:8%;width:clamp(52px,36%,82px);
+  aspect-ratio:200/168;overflow:hidden;pointer-events:none;
+  animation-duration:inherit;animation-delay:inherit;
+}
+.peek.right{left:auto;right:8%}
+.peek .pup{
+  display:block;width:100%;animation-name:peek;animation-timing-function:ease-in-out;
+  animation-duration:inherit;animation-delay:inherit;animation-iteration-count:infinite;
+}
+.peek .feet{animation-duration:inherit;animation-delay:inherit}
+.peek .tap{
+  animation-name:pat;animation-duration:inherit;animation-delay:inherit;
+  animation-iteration-count:infinite;animation-timing-function:ease-in-out;
+}
+.peek .smile{display:block}
+#track.paused .peek *{animation-play-state:paused}
+@keyframes peek{
+  0%,43%,69%,100%{translate:0 82%}
+  47%,65%{translate:0 34%}
+  50%,56%,61%{translate:0 0}
+  53%,59%{translate:0 4%}
+}
+@keyframes pat{
+  0%,51%,55%,60%,100%{translate:0 0}
+  53%,58%{translate:0 -23px}
+}
+@keyframes nudge{
+  0%,55%,58%,60%,64%,100%{rotate:0deg}
+  56%,61%{rotate:var(--nudge)}
+}
+
+#memories{padding:0;animation:emerge 1.2s ease-out}
+#letter{
+  padding:clamp(32px,5vh,64px) clamp(24px,2.4vw,58px);
+  background:radial-gradient(ellipse at 45% 35%,#A6192E,#650D19);
+  outline:1px solid #d4af3780;outline-offset:-12px;
+  scrollbar-width:thin;scrollbar-color:#d4af3799 #650D19;
+}
+#letter:focus-visible{outline-color:#F5D77A}
+#letter h2{font-size:clamp(30px,2.75vw,52px);text-wrap:balance;margin:8px auto 28px}
+#message{max-width:34em;margin:auto;font-size:clamp(19px,1.55vw,25px);line-height:1.55}
+@media(min-width:900px){
+  #memories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:100dvh}
+  #letter{overflow-y:auto;min-height:0}
+  #memories #photos{min-height:0;overflow:hidden}
+  #photos #rail{--height:100dvh;height:100dvh;box-sizing:border-box}
+  #photos .memory-title{padding-top:max(60px,8vh)}
+  .memory-title h2{font-size:clamp(36px,3.8vw,60px)}
+}
+@media(max-width:899px){
+  #letter{padding:72px 8% 48px}
+  #photos{overflow:hidden}
+}
+
+#photos{padding:0;min-height:100svh}
+.memory-title{
+  position:absolute;inset-inline:0;z-index:2;pointer-events:none;
+  text-shadow:0 2px 6px #300008,0 1px 18px #300008;
+  text-wrap:balance;
+}
+.memory-title{
+  top:0;padding:clamp(48px,8svh,96px) 5% 10svh;
+  background:linear-gradient(#39030bd9,#490611b8 52%,transparent);
+}
+.memory-title h2{margin:0 auto}
+#photos #pause{
+  position:absolute;z-index:3;right:max(16px,2vw,env(safe-area-inset-right));
+  bottom:max(16px,2svh,env(safe-area-inset-bottom));
+  background:#650D19e8;color:#F5D77A;padding:12px 20px;
+  white-space:nowrap;font-size:11px;
+}
+#player{display:flex;gap:5px;top:12px;right:12px}
+#player button{width:40px;height:40px;font-size:16px;background:#650D19dc}
+@media(max-width:680px){
+  .memory-title{padding-top:max(60px,8svh)}
+}
+@media(max-height:500px){
+  .memory-title{padding:12px 95px 5svh}
+  .memory-title h2{font-size:27px}
+}
+
+#photos:has(#track.static) #rail{
+  padding-block:clamp(96px,15svh,160px) 72px;
+}
